@@ -5,7 +5,8 @@ import { authenticateWithPassword } from '@/http/routes/auth/authenticate-with-p
 import { getProfile } from '@/http/routes/auth/get-profile';
 import { recoveryPassword } from '@/http/routes/auth/recovery-password';
 import { resetPassword } from '@/http/routes/auth/reset-password';
-import { authenticateWithGithub } from './auth/authenticate-with-github';
+import { authenticateWithGithub } from '@/http/routes/auth/authenticate-with-github';
+import { createOrganization } from '@/http/routes/orgs/create-organization';
 
 function routes(app: FastifyInstance) {
   app.register(createAccount);
@@ -14,6 +15,7 @@ function routes(app: FastifyInstance) {
   app.register(getProfile);
   app.register(recoveryPassword);
   app.register(resetPassword);
+  app.register(createOrganization);
 }
 
 export { routes }
