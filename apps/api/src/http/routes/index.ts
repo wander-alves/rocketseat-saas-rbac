@@ -8,6 +8,8 @@ import { resetPassword } from '@/http/routes/auth/reset-password';
 import { authenticateWithGithub } from '@/http/routes/auth/authenticate-with-github';
 import { createOrganization } from '@/http/routes/orgs/create-organization';
 import { getMembership } from '@/http/routes/orgs/get-membership';
+import { getOrganization } from '@/http/routes/orgs/get-organization';
+import { getOrganizations } from '@/http/routes/orgs/get-organizations';
 
 function routes(app: FastifyInstance) {
   app.register(createAccount);
@@ -18,6 +20,8 @@ function routes(app: FastifyInstance) {
   app.register(resetPassword);
   app.register(createOrganization);
   app.register(getMembership);
+  app.register(getOrganization);
+  app.register(getOrganizations);
 }
 
 export { routes }
