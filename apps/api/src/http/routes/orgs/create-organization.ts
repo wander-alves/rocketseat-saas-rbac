@@ -64,8 +64,6 @@ async function createOrganization(app: FastifyInstance) {
         },
       });
 
-      console.log(organization);
-
       reply.send({
         organizationId: organization.id,
       });
