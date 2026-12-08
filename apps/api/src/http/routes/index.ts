@@ -11,6 +11,7 @@ import { getMembership } from '@/http/routes/orgs/get-membership';
 import { getOrganization } from '@/http/routes/orgs/get-organization';
 import { getOrganizations } from '@/http/routes/orgs/get-organizations';
 import { updateOrganization } from '@/http/routes/orgs/update-organization';
+import { shutdownOrganization } from '@/http/routes/orgs/shutdown-organization';
 
 function routes(app: FastifyInstance) {
   app.register(createAccount);
@@ -24,6 +25,7 @@ function routes(app: FastifyInstance) {
   app.register(getOrganization);
   app.register(getOrganizations);
   app.register(updateOrganization);
+  app.register(shutdownOrganization);
 }
 
 export { routes }
