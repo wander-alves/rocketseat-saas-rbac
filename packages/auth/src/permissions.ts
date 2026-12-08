@@ -14,7 +14,9 @@ const permissions: Record<Role,PermissionsByRole> = {
     can('manage', 'all');
     
     cannot(['transfer_ownership', 'update'], 'Organization');
-    can(['transfer_ownership', 'update'], 'Organization', { ownerId: { $eq: user.id}});
+    can(['transfer_ownership', 'update'], 'Organization', { 
+      ownerId: { $eq: user.id },
+    });
 
   },
   MEMBER: (user, { can })=> {

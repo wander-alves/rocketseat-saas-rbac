@@ -45,9 +45,9 @@ async function updateOrganization(app: FastifyInstance) {
 
         const organizationAuthorization = organizationSchema.parse(organization);
 
-        const userPermissions = getUserPermissions(userId, membership.role);
+        const { cannot } = getUserPermissions(userId, membership.role);
 
-        if(!userPermissions || userPermissions.cannot('update', organizationAuthorization)) {
+        if(cannot('update', organizationAuthorization)) {
           throw new UnauthorizedError('Your account cannot update this organization.');
         }
 
@@ -65,7 +65,7 @@ async function updateOrganization(app: FastifyInstance) {
             throw new BadRequestError('This domain is already registered for another organization.');
           }
         }
-
+        
         await prisma.organization.update({
           where: {
             id: organization.id,
