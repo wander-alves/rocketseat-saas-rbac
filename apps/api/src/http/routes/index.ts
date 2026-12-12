@@ -13,6 +13,7 @@ import { getOrganizations } from '@/http/routes/orgs/get-organizations';
 import { updateOrganization } from '@/http/routes/orgs/update-organization';
 import { transferOrganization } from '@/http/routes/orgs/transfer-organization';
 import { shutdownOrganization } from '@/http/routes/orgs/shutdown-organization';
+import { createProject } from '@/http/routes/projects/create-project';
 
 function routes(app: FastifyInstance) {
   app.register(createAccount);
@@ -28,6 +29,7 @@ function routes(app: FastifyInstance) {
   app.register(updateOrganization);
   app.register(transferOrganization);
   app.register(shutdownOrganization);
+  app.register(createProject);
 }
 
 export { routes }
