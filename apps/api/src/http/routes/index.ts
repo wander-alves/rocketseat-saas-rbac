@@ -11,20 +11,22 @@ import { getMembership } from '@/http/routes/orgs/get-membership';
 import { getOrganization } from '@/http/routes/orgs/get-organization';
 import { getOrganizations } from '@/http/routes/orgs/get-organizations';
 import { updateOrganization } from '@/http/routes/orgs/update-organization';
+import { transferOrganization } from '@/http/routes/orgs/transfer-organization';
 import { shutdownOrganization } from '@/http/routes/orgs/shutdown-organization';
 
 function routes(app: FastifyInstance) {
   app.register(createAccount);
   app.register(authenticateWithPassword);
   app.register(authenticateWithGithub);
-  app.register(getProfile);
   app.register(recoveryPassword);
+  app.register(getProfile);
   app.register(resetPassword);
   app.register(createOrganization);
   app.register(getMembership);
   app.register(getOrganization);
   app.register(getOrganizations);
   app.register(updateOrganization);
+  app.register(transferOrganization);
   app.register(shutdownOrganization);
 }
 
