@@ -8,7 +8,7 @@ import { getUserPermissions } from '@/utils/get-user-permissions';
 import { auth } from '@/http/middlewares/auth';
 import { prisma } from '@/lib/prisma';
 
-import { BadRequestError } from '@/http/routes/errors/bad-request-error';
+import { ResourceNotFoundError } from '@/http/routes/errors/resource-not-found-error';
 import { UnauthorizedError } from '@/http/routes/errors/unauthorized-error';
 
 async function deleteProject(app: FastifyInstance) { 
@@ -46,7 +46,7 @@ async function deleteProject(app: FastifyInstance) {
         });
 
         if(!project) {
-          throw new BadRequestError('This project does not exist.');
+          throw new ResourceNotFoundError('This project does not exist.');
         }
 
         const projectAuthorization = projectSchema.parse(project);

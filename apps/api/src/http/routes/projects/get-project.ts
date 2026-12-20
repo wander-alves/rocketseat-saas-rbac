@@ -36,11 +36,11 @@ async function getProject(app: FastifyInstance) {
                 ownerId: z.uuid(),
                 organizationId: z.uuid(),
                 description: z.string(),
-                owner: {
+                owner: z.object({
                   name: z.string().nullable(),
                   avatarUrl: z.string().nullable(),
                   email: z.email(),
-                },
+                }),
               }),
             }),
           },
