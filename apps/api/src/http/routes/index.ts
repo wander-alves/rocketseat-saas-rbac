@@ -19,6 +19,7 @@ import { getProject } from '@/http/routes/projects/get-project';
 import { getProjects } from '@/http/routes/projects/get-projects';
 import { updateProject } from '@/http/routes/projects/update-project';
 import { getMembers } from '@/http/routes/members/get-members';
+import { updateMember } from '@/http/routes/members/update-member';
 
 function routes(app: FastifyInstance) {
   app.register(createAccount);
@@ -40,6 +41,7 @@ function routes(app: FastifyInstance) {
   app.register(getProjects);
   app.register(updateProject);
   app.register(getMembers);
+  app.register(updateMember);
 }
 
 export { routes }
