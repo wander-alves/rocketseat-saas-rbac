@@ -17,7 +17,7 @@ async function updateMember(app:FastifyInstance) {
       {
         schema: {
           tags: ['Members'],
-          summary: 'Update members details.',
+          summary: 'Update member details from organization.',
           security: [
             { bearerAuth: [] },
           ],
