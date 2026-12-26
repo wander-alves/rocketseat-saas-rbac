@@ -1005,7 +1005,7 @@ export const InviteScalarFieldEnum = {
   email: 'email',
   role: 'role',
   createdAt: 'createdAt',
-  ownerId: 'ownerId',
+  authorId: 'authorId',
   organizationId: 'organizationId'
 } as const
 

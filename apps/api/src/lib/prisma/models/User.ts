@@ -277,7 +277,7 @@ export type UserCreateInput = {
   updatedAt?: Date | string
   tokens?: Prisma.TokenCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
-  invites?: Prisma.InviteCreateNestedManyWithoutOwnerInput
+  invites?: Prisma.InviteCreateNestedManyWithoutAuthorInput
   member_on?: Prisma.MemberCreateNestedManyWithoutUserInput
   owns_organizations?: Prisma.OrganizationCreateNestedManyWithoutOwnerInput
   owns_projects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
@@ -293,7 +293,7 @@ export type UserUncheckedCreateInput = {
   updatedAt?: Date | string
   tokens?: Prisma.TokenUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
-  invites?: Prisma.InviteUncheckedCreateNestedManyWithoutOwnerInput
+  invites?: Prisma.InviteUncheckedCreateNestedManyWithoutAuthorInput
   member_on?: Prisma.MemberUncheckedCreateNestedManyWithoutUserInput
   owns_organizations?: Prisma.OrganizationUncheckedCreateNestedManyWithoutOwnerInput
   owns_projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
@@ -309,7 +309,7 @@ export type UserUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tokens?: Prisma.TokenUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
-  invites?: Prisma.InviteUpdateManyWithoutOwnerNestedInput
+  invites?: Prisma.InviteUpdateManyWithoutAuthorNestedInput
   member_on?: Prisma.MemberUpdateManyWithoutUserNestedInput
   owns_organizations?: Prisma.OrganizationUpdateManyWithoutOwnerNestedInput
   owns_projects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
@@ -325,7 +325,7 @@ export type UserUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tokens?: Prisma.TokenUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
-  invites?: Prisma.InviteUncheckedUpdateManyWithoutOwnerNestedInput
+  invites?: Prisma.InviteUncheckedUpdateManyWithoutAuthorNestedInput
   member_on?: Prisma.MemberUncheckedUpdateManyWithoutUserNestedInput
   owns_organizations?: Prisma.OrganizationUncheckedUpdateManyWithoutOwnerNestedInput
   owns_projects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
@@ -501,7 +501,7 @@ export type UserCreateWithoutTokensInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
-  invites?: Prisma.InviteCreateNestedManyWithoutOwnerInput
+  invites?: Prisma.InviteCreateNestedManyWithoutAuthorInput
   member_on?: Prisma.MemberCreateNestedManyWithoutUserInput
   owns_organizations?: Prisma.OrganizationCreateNestedManyWithoutOwnerInput
   owns_projects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
@@ -516,7 +516,7 @@ export type UserUncheckedCreateWithoutTokensInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
-  invites?: Prisma.InviteUncheckedCreateNestedManyWithoutOwnerInput
+  invites?: Prisma.InviteUncheckedCreateNestedManyWithoutAuthorInput
   member_on?: Prisma.MemberUncheckedCreateNestedManyWithoutUserInput
   owns_organizations?: Prisma.OrganizationUncheckedCreateNestedManyWithoutOwnerInput
   owns_projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
@@ -547,7 +547,7 @@ export type UserUpdateWithoutTokensInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
-  invites?: Prisma.InviteUpdateManyWithoutOwnerNestedInput
+  invites?: Prisma.InviteUpdateManyWithoutAuthorNestedInput
   member_on?: Prisma.MemberUpdateManyWithoutUserNestedInput
   owns_organizations?: Prisma.OrganizationUpdateManyWithoutOwnerNestedInput
   owns_projects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
@@ -562,7 +562,7 @@ export type UserUncheckedUpdateWithoutTokensInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
-  invites?: Prisma.InviteUncheckedUpdateManyWithoutOwnerNestedInput
+  invites?: Prisma.InviteUncheckedUpdateManyWithoutAuthorNestedInput
   member_on?: Prisma.MemberUncheckedUpdateManyWithoutUserNestedInput
   owns_organizations?: Prisma.OrganizationUncheckedUpdateManyWithoutOwnerNestedInput
   owns_projects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
@@ -577,7 +577,7 @@ export type UserCreateWithoutAccountsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   tokens?: Prisma.TokenCreateNestedManyWithoutUserInput
-  invites?: Prisma.InviteCreateNestedManyWithoutOwnerInput
+  invites?: Prisma.InviteCreateNestedManyWithoutAuthorInput
   member_on?: Prisma.MemberCreateNestedManyWithoutUserInput
   owns_organizations?: Prisma.OrganizationCreateNestedManyWithoutOwnerInput
   owns_projects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
@@ -592,7 +592,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   tokens?: Prisma.TokenUncheckedCreateNestedManyWithoutUserInput
-  invites?: Prisma.InviteUncheckedCreateNestedManyWithoutOwnerInput
+  invites?: Prisma.InviteUncheckedCreateNestedManyWithoutAuthorInput
   member_on?: Prisma.MemberUncheckedCreateNestedManyWithoutUserInput
   owns_organizations?: Prisma.OrganizationUncheckedCreateNestedManyWithoutOwnerInput
   owns_projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
@@ -623,7 +623,7 @@ export type UserUpdateWithoutAccountsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tokens?: Prisma.TokenUpdateManyWithoutUserNestedInput
-  invites?: Prisma.InviteUpdateManyWithoutOwnerNestedInput
+  invites?: Prisma.InviteUpdateManyWithoutAuthorNestedInput
   member_on?: Prisma.MemberUpdateManyWithoutUserNestedInput
   owns_organizations?: Prisma.OrganizationUpdateManyWithoutOwnerNestedInput
   owns_projects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
@@ -638,7 +638,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tokens?: Prisma.TokenUncheckedUpdateManyWithoutUserNestedInput
-  invites?: Prisma.InviteUncheckedUpdateManyWithoutOwnerNestedInput
+  invites?: Prisma.InviteUncheckedUpdateManyWithoutAuthorNestedInput
   member_on?: Prisma.MemberUncheckedUpdateManyWithoutUserNestedInput
   owns_organizations?: Prisma.OrganizationUncheckedUpdateManyWithoutOwnerNestedInput
   owns_projects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
@@ -730,7 +730,7 @@ export type UserCreateWithoutMember_onInput = {
   updatedAt?: Date | string
   tokens?: Prisma.TokenCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
-  invites?: Prisma.InviteCreateNestedManyWithoutOwnerInput
+  invites?: Prisma.InviteCreateNestedManyWithoutAuthorInput
   owns_organizations?: Prisma.OrganizationCreateNestedManyWithoutOwnerInput
   owns_projects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
 }
@@ -745,7 +745,7 @@ export type UserUncheckedCreateWithoutMember_onInput = {
   updatedAt?: Date | string
   tokens?: Prisma.TokenUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
-  invites?: Prisma.InviteUncheckedCreateNestedManyWithoutOwnerInput
+  invites?: Prisma.InviteUncheckedCreateNestedManyWithoutAuthorInput
   owns_organizations?: Prisma.OrganizationUncheckedCreateNestedManyWithoutOwnerInput
   owns_projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
 }
@@ -776,7 +776,7 @@ export type UserUpdateWithoutMember_onInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tokens?: Prisma.TokenUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
-  invites?: Prisma.InviteUpdateManyWithoutOwnerNestedInput
+  invites?: Prisma.InviteUpdateManyWithoutAuthorNestedInput
   owns_organizations?: Prisma.OrganizationUpdateManyWithoutOwnerNestedInput
   owns_projects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
 }
@@ -791,7 +791,7 @@ export type UserUncheckedUpdateWithoutMember_onInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tokens?: Prisma.TokenUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
-  invites?: Prisma.InviteUncheckedUpdateManyWithoutOwnerNestedInput
+  invites?: Prisma.InviteUncheckedUpdateManyWithoutAuthorNestedInput
   owns_organizations?: Prisma.OrganizationUncheckedUpdateManyWithoutOwnerNestedInput
   owns_projects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
 }
@@ -806,7 +806,7 @@ export type UserCreateWithoutOwns_organizationsInput = {
   updatedAt?: Date | string
   tokens?: Prisma.TokenCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
-  invites?: Prisma.InviteCreateNestedManyWithoutOwnerInput
+  invites?: Prisma.InviteCreateNestedManyWithoutAuthorInput
   member_on?: Prisma.MemberCreateNestedManyWithoutUserInput
   owns_projects?: Prisma.ProjectCreateNestedManyWithoutOwnerInput
 }
@@ -821,7 +821,7 @@ export type UserUncheckedCreateWithoutOwns_organizationsInput = {
   updatedAt?: Date | string
   tokens?: Prisma.TokenUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
-  invites?: Prisma.InviteUncheckedCreateNestedManyWithoutOwnerInput
+  invites?: Prisma.InviteUncheckedCreateNestedManyWithoutAuthorInput
   member_on?: Prisma.MemberUncheckedCreateNestedManyWithoutUserInput
   owns_projects?: Prisma.ProjectUncheckedCreateNestedManyWithoutOwnerInput
 }
@@ -852,7 +852,7 @@ export type UserUpdateWithoutOwns_organizationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tokens?: Prisma.TokenUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
-  invites?: Prisma.InviteUpdateManyWithoutOwnerNestedInput
+  invites?: Prisma.InviteUpdateManyWithoutAuthorNestedInput
   member_on?: Prisma.MemberUpdateManyWithoutUserNestedInput
   owns_projects?: Prisma.ProjectUpdateManyWithoutOwnerNestedInput
 }
@@ -867,7 +867,7 @@ export type UserUncheckedUpdateWithoutOwns_organizationsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tokens?: Prisma.TokenUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
-  invites?: Prisma.InviteUncheckedUpdateManyWithoutOwnerNestedInput
+  invites?: Prisma.InviteUncheckedUpdateManyWithoutAuthorNestedInput
   member_on?: Prisma.MemberUncheckedUpdateManyWithoutUserNestedInput
   owns_projects?: Prisma.ProjectUncheckedUpdateManyWithoutOwnerNestedInput
 }
@@ -882,7 +882,7 @@ export type UserCreateWithoutOwns_projectsInput = {
   updatedAt?: Date | string
   tokens?: Prisma.TokenCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
-  invites?: Prisma.InviteCreateNestedManyWithoutOwnerInput
+  invites?: Prisma.InviteCreateNestedManyWithoutAuthorInput
   member_on?: Prisma.MemberCreateNestedManyWithoutUserInput
   owns_organizations?: Prisma.OrganizationCreateNestedManyWithoutOwnerInput
 }
@@ -897,7 +897,7 @@ export type UserUncheckedCreateWithoutOwns_projectsInput = {
   updatedAt?: Date | string
   tokens?: Prisma.TokenUncheckedCreateNestedManyWithoutUserInput
   accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
-  invites?: Prisma.InviteUncheckedCreateNestedManyWithoutOwnerInput
+  invites?: Prisma.InviteUncheckedCreateNestedManyWithoutAuthorInput
   member_on?: Prisma.MemberUncheckedCreateNestedManyWithoutUserInput
   owns_organizations?: Prisma.OrganizationUncheckedCreateNestedManyWithoutOwnerInput
 }
@@ -928,7 +928,7 @@ export type UserUpdateWithoutOwns_projectsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tokens?: Prisma.TokenUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
-  invites?: Prisma.InviteUpdateManyWithoutOwnerNestedInput
+  invites?: Prisma.InviteUpdateManyWithoutAuthorNestedInput
   member_on?: Prisma.MemberUpdateManyWithoutUserNestedInput
   owns_organizations?: Prisma.OrganizationUpdateManyWithoutOwnerNestedInput
 }
@@ -943,7 +943,7 @@ export type UserUncheckedUpdateWithoutOwns_projectsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   tokens?: Prisma.TokenUncheckedUpdateManyWithoutUserNestedInput
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
-  invites?: Prisma.InviteUncheckedUpdateManyWithoutOwnerNestedInput
+  invites?: Prisma.InviteUncheckedUpdateManyWithoutAuthorNestedInput
   member_on?: Prisma.MemberUncheckedUpdateManyWithoutUserNestedInput
   owns_organizations?: Prisma.OrganizationUncheckedUpdateManyWithoutOwnerNestedInput
 }

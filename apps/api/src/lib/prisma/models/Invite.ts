@@ -29,7 +29,7 @@ export type InviteMinAggregateOutputType = {
   email: string | null
   role: $Enums.Role | null
   createdAt: Date | null
-  ownerId: string | null
+  authorId: string | null
   organizationId: string | null
 }
 
@@ -38,7 +38,7 @@ export type InviteMaxAggregateOutputType = {
   email: string | null
   role: $Enums.Role | null
   createdAt: Date | null
-  ownerId: string | null
+  authorId: string | null
   organizationId: string | null
 }
 
@@ -47,7 +47,7 @@ export type InviteCountAggregateOutputType = {
   email: number
   role: number
   createdAt: number
-  ownerId: number
+  authorId: number
   organizationId: number
   _all: number
 }
@@ -58,7 +58,7 @@ export type InviteMinAggregateInputType = {
   email?: true
   role?: true
   createdAt?: true
-  ownerId?: true
+  authorId?: true
   organizationId?: true
 }
 
@@ -67,7 +67,7 @@ export type InviteMaxAggregateInputType = {
   email?: true
   role?: true
   createdAt?: true
-  ownerId?: true
+  authorId?: true
   organizationId?: true
 }
 
@@ -76,7 +76,7 @@ export type InviteCountAggregateInputType = {
   email?: true
   role?: true
   createdAt?: true
-  ownerId?: true
+  authorId?: true
   organizationId?: true
   _all?: true
 }
@@ -158,7 +158,7 @@ export type InviteGroupByOutputType = {
   email: string
   role: $Enums.Role
   createdAt: Date
-  ownerId: string
+  authorId: string
   organizationId: string
   _count: InviteCountAggregateOutputType | null
   _min: InviteMinAggregateOutputType | null
@@ -188,9 +188,9 @@ export type InviteWhereInput = {
   email?: Prisma.StringFilter<"Invite"> | string
   role?: Prisma.EnumRoleFilter<"Invite"> | $Enums.Role
   createdAt?: Prisma.DateTimeFilter<"Invite"> | Date | string
-  ownerId?: Prisma.StringFilter<"Invite"> | string
+  authorId?: Prisma.StringFilter<"Invite"> | string
   organizationId?: Prisma.StringFilter<"Invite"> | string
-  owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  author?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
 }
 
@@ -199,9 +199,9 @@ export type InviteOrderByWithRelationInput = {
   email?: Prisma.SortOrder
   role?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  ownerId?: Prisma.SortOrder
+  authorId?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
-  owner?: Prisma.UserOrderByWithRelationInput
+  author?: Prisma.UserOrderByWithRelationInput
   organization?: Prisma.OrganizationOrderByWithRelationInput
 }
 
@@ -214,9 +214,9 @@ export type InviteWhereUniqueInput = Prisma.AtLeast<{
   email?: Prisma.StringFilter<"Invite"> | string
   role?: Prisma.EnumRoleFilter<"Invite"> | $Enums.Role
   createdAt?: Prisma.DateTimeFilter<"Invite"> | Date | string
-  ownerId?: Prisma.StringFilter<"Invite"> | string
+  authorId?: Prisma.StringFilter<"Invite"> | string
   organizationId?: Prisma.StringFilter<"Invite"> | string
-  owner?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  author?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   organization?: Prisma.XOR<Prisma.OrganizationScalarRelationFilter, Prisma.OrganizationWhereInput>
 }, "id" | "email_organizationId">
 
@@ -225,7 +225,7 @@ export type InviteOrderByWithAggregationInput = {
   email?: Prisma.SortOrder
   role?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  ownerId?: Prisma.SortOrder
+  authorId?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
   _count?: Prisma.InviteCountOrderByAggregateInput
   _max?: Prisma.InviteMaxOrderByAggregateInput
@@ -240,7 +240,7 @@ export type InviteScalarWhereWithAggregatesInput = {
   email?: Prisma.StringWithAggregatesFilter<"Invite"> | string
   role?: Prisma.EnumRoleWithAggregatesFilter<"Invite"> | $Enums.Role
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Invite"> | Date | string
-  ownerId?: Prisma.StringWithAggregatesFilter<"Invite"> | string
+  authorId?: Prisma.StringWithAggregatesFilter<"Invite"> | string
   organizationId?: Prisma.StringWithAggregatesFilter<"Invite"> | string
 }
 
@@ -249,7 +249,7 @@ export type InviteCreateInput = {
   email: string
   role: $Enums.Role
   createdAt?: Date | string
-  owner: Prisma.UserCreateNestedOneWithoutInvitesInput
+  author: Prisma.UserCreateNestedOneWithoutInvitesInput
   organization: Prisma.OrganizationCreateNestedOneWithoutInvitesInput
 }
 
@@ -258,7 +258,7 @@ export type InviteUncheckedCreateInput = {
   email: string
   role: $Enums.Role
   createdAt?: Date | string
-  ownerId: string
+  authorId: string
   organizationId: string
 }
 
@@ -267,7 +267,7 @@ export type InviteUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  owner?: Prisma.UserUpdateOneRequiredWithoutInvitesNestedInput
+  author?: Prisma.UserUpdateOneRequiredWithoutInvitesNestedInput
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutInvitesNestedInput
 }
 
@@ -276,7 +276,7 @@ export type InviteUncheckedUpdateInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  authorId?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -285,7 +285,7 @@ export type InviteCreateManyInput = {
   email: string
   role: $Enums.Role
   createdAt?: Date | string
-  ownerId: string
+  authorId: string
   organizationId: string
 }
 
@@ -301,7 +301,7 @@ export type InviteUncheckedUpdateManyInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  authorId?: Prisma.StringFieldUpdateOperationsInput | string
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
@@ -325,7 +325,7 @@ export type InviteCountOrderByAggregateInput = {
   email?: Prisma.SortOrder
   role?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  ownerId?: Prisma.SortOrder
+  authorId?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
 }
 
@@ -334,7 +334,7 @@ export type InviteMaxOrderByAggregateInput = {
   email?: Prisma.SortOrder
   role?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  ownerId?: Prisma.SortOrder
+  authorId?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
 }
 
@@ -343,49 +343,49 @@ export type InviteMinOrderByAggregateInput = {
   email?: Prisma.SortOrder
   role?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
-  ownerId?: Prisma.SortOrder
+  authorId?: Prisma.SortOrder
   organizationId?: Prisma.SortOrder
 }
 
-export type InviteCreateNestedManyWithoutOwnerInput = {
-  create?: Prisma.XOR<Prisma.InviteCreateWithoutOwnerInput, Prisma.InviteUncheckedCreateWithoutOwnerInput> | Prisma.InviteCreateWithoutOwnerInput[] | Prisma.InviteUncheckedCreateWithoutOwnerInput[]
-  connectOrCreate?: Prisma.InviteCreateOrConnectWithoutOwnerInput | Prisma.InviteCreateOrConnectWithoutOwnerInput[]
-  createMany?: Prisma.InviteCreateManyOwnerInputEnvelope
+export type InviteCreateNestedManyWithoutAuthorInput = {
+  create?: Prisma.XOR<Prisma.InviteCreateWithoutAuthorInput, Prisma.InviteUncheckedCreateWithoutAuthorInput> | Prisma.InviteCreateWithoutAuthorInput[] | Prisma.InviteUncheckedCreateWithoutAuthorInput[]
+  connectOrCreate?: Prisma.InviteCreateOrConnectWithoutAuthorInput | Prisma.InviteCreateOrConnectWithoutAuthorInput[]
+  createMany?: Prisma.InviteCreateManyAuthorInputEnvelope
   connect?: Prisma.InviteWhereUniqueInput | Prisma.InviteWhereUniqueInput[]
 }
 
-export type InviteUncheckedCreateNestedManyWithoutOwnerInput = {
-  create?: Prisma.XOR<Prisma.InviteCreateWithoutOwnerInput, Prisma.InviteUncheckedCreateWithoutOwnerInput> | Prisma.InviteCreateWithoutOwnerInput[] | Prisma.InviteUncheckedCreateWithoutOwnerInput[]
-  connectOrCreate?: Prisma.InviteCreateOrConnectWithoutOwnerInput | Prisma.InviteCreateOrConnectWithoutOwnerInput[]
-  createMany?: Prisma.InviteCreateManyOwnerInputEnvelope
+export type InviteUncheckedCreateNestedManyWithoutAuthorInput = {
+  create?: Prisma.XOR<Prisma.InviteCreateWithoutAuthorInput, Prisma.InviteUncheckedCreateWithoutAuthorInput> | Prisma.InviteCreateWithoutAuthorInput[] | Prisma.InviteUncheckedCreateWithoutAuthorInput[]
+  connectOrCreate?: Prisma.InviteCreateOrConnectWithoutAuthorInput | Prisma.InviteCreateOrConnectWithoutAuthorInput[]
+  createMany?: Prisma.InviteCreateManyAuthorInputEnvelope
   connect?: Prisma.InviteWhereUniqueInput | Prisma.InviteWhereUniqueInput[]
 }
 
-export type InviteUpdateManyWithoutOwnerNestedInput = {
-  create?: Prisma.XOR<Prisma.InviteCreateWithoutOwnerInput, Prisma.InviteUncheckedCreateWithoutOwnerInput> | Prisma.InviteCreateWithoutOwnerInput[] | Prisma.InviteUncheckedCreateWithoutOwnerInput[]
-  connectOrCreate?: Prisma.InviteCreateOrConnectWithoutOwnerInput | Prisma.InviteCreateOrConnectWithoutOwnerInput[]
-  upsert?: Prisma.InviteUpsertWithWhereUniqueWithoutOwnerInput | Prisma.InviteUpsertWithWhereUniqueWithoutOwnerInput[]
-  createMany?: Prisma.InviteCreateManyOwnerInputEnvelope
+export type InviteUpdateManyWithoutAuthorNestedInput = {
+  create?: Prisma.XOR<Prisma.InviteCreateWithoutAuthorInput, Prisma.InviteUncheckedCreateWithoutAuthorInput> | Prisma.InviteCreateWithoutAuthorInput[] | Prisma.InviteUncheckedCreateWithoutAuthorInput[]
+  connectOrCreate?: Prisma.InviteCreateOrConnectWithoutAuthorInput | Prisma.InviteCreateOrConnectWithoutAuthorInput[]
+  upsert?: Prisma.InviteUpsertWithWhereUniqueWithoutAuthorInput | Prisma.InviteUpsertWithWhereUniqueWithoutAuthorInput[]
+  createMany?: Prisma.InviteCreateManyAuthorInputEnvelope
   set?: Prisma.InviteWhereUniqueInput | Prisma.InviteWhereUniqueInput[]
   disconnect?: Prisma.InviteWhereUniqueInput | Prisma.InviteWhereUniqueInput[]
   delete?: Prisma.InviteWhereUniqueInput | Prisma.InviteWhereUniqueInput[]
   connect?: Prisma.InviteWhereUniqueInput | Prisma.InviteWhereUniqueInput[]
-  update?: Prisma.InviteUpdateWithWhereUniqueWithoutOwnerInput | Prisma.InviteUpdateWithWhereUniqueWithoutOwnerInput[]
-  updateMany?: Prisma.InviteUpdateManyWithWhereWithoutOwnerInput | Prisma.InviteUpdateManyWithWhereWithoutOwnerInput[]
+  update?: Prisma.InviteUpdateWithWhereUniqueWithoutAuthorInput | Prisma.InviteUpdateWithWhereUniqueWithoutAuthorInput[]
+  updateMany?: Prisma.InviteUpdateManyWithWhereWithoutAuthorInput | Prisma.InviteUpdateManyWithWhereWithoutAuthorInput[]
   deleteMany?: Prisma.InviteScalarWhereInput | Prisma.InviteScalarWhereInput[]
 }
 
-export type InviteUncheckedUpdateManyWithoutOwnerNestedInput = {
-  create?: Prisma.XOR<Prisma.InviteCreateWithoutOwnerInput, Prisma.InviteUncheckedCreateWithoutOwnerInput> | Prisma.InviteCreateWithoutOwnerInput[] | Prisma.InviteUncheckedCreateWithoutOwnerInput[]
-  connectOrCreate?: Prisma.InviteCreateOrConnectWithoutOwnerInput | Prisma.InviteCreateOrConnectWithoutOwnerInput[]
-  upsert?: Prisma.InviteUpsertWithWhereUniqueWithoutOwnerInput | Prisma.InviteUpsertWithWhereUniqueWithoutOwnerInput[]
-  createMany?: Prisma.InviteCreateManyOwnerInputEnvelope
+export type InviteUncheckedUpdateManyWithoutAuthorNestedInput = {
+  create?: Prisma.XOR<Prisma.InviteCreateWithoutAuthorInput, Prisma.InviteUncheckedCreateWithoutAuthorInput> | Prisma.InviteCreateWithoutAuthorInput[] | Prisma.InviteUncheckedCreateWithoutAuthorInput[]
+  connectOrCreate?: Prisma.InviteCreateOrConnectWithoutAuthorInput | Prisma.InviteCreateOrConnectWithoutAuthorInput[]
+  upsert?: Prisma.InviteUpsertWithWhereUniqueWithoutAuthorInput | Prisma.InviteUpsertWithWhereUniqueWithoutAuthorInput[]
+  createMany?: Prisma.InviteCreateManyAuthorInputEnvelope
   set?: Prisma.InviteWhereUniqueInput | Prisma.InviteWhereUniqueInput[]
   disconnect?: Prisma.InviteWhereUniqueInput | Prisma.InviteWhereUniqueInput[]
   delete?: Prisma.InviteWhereUniqueInput | Prisma.InviteWhereUniqueInput[]
   connect?: Prisma.InviteWhereUniqueInput | Prisma.InviteWhereUniqueInput[]
-  update?: Prisma.InviteUpdateWithWhereUniqueWithoutOwnerInput | Prisma.InviteUpdateWithWhereUniqueWithoutOwnerInput[]
-  updateMany?: Prisma.InviteUpdateManyWithWhereWithoutOwnerInput | Prisma.InviteUpdateManyWithWhereWithoutOwnerInput[]
+  update?: Prisma.InviteUpdateWithWhereUniqueWithoutAuthorInput | Prisma.InviteUpdateWithWhereUniqueWithoutAuthorInput[]
+  updateMany?: Prisma.InviteUpdateManyWithWhereWithoutAuthorInput | Prisma.InviteUpdateManyWithWhereWithoutAuthorInput[]
   deleteMany?: Prisma.InviteScalarWhereInput | Prisma.InviteScalarWhereInput[]
 }
 
@@ -435,7 +435,7 @@ export type InviteUncheckedUpdateManyWithoutOrganizationNestedInput = {
   deleteMany?: Prisma.InviteScalarWhereInput | Prisma.InviteScalarWhereInput[]
 }
 
-export type InviteCreateWithoutOwnerInput = {
+export type InviteCreateWithoutAuthorInput = {
   id?: string
   email: string
   role: $Enums.Role
@@ -443,7 +443,7 @@ export type InviteCreateWithoutOwnerInput = {
   organization: Prisma.OrganizationCreateNestedOneWithoutInvitesInput
 }
 
-export type InviteUncheckedCreateWithoutOwnerInput = {
+export type InviteUncheckedCreateWithoutAuthorInput = {
   id?: string
   email: string
   role: $Enums.Role
@@ -451,30 +451,30 @@ export type InviteUncheckedCreateWithoutOwnerInput = {
   organizationId: string
 }
 
-export type InviteCreateOrConnectWithoutOwnerInput = {
+export type InviteCreateOrConnectWithoutAuthorInput = {
   where: Prisma.InviteWhereUniqueInput
-  create: Prisma.XOR<Prisma.InviteCreateWithoutOwnerInput, Prisma.InviteUncheckedCreateWithoutOwnerInput>
+  create: Prisma.XOR<Prisma.InviteCreateWithoutAuthorInput, Prisma.InviteUncheckedCreateWithoutAuthorInput>
 }
 
-export type InviteCreateManyOwnerInputEnvelope = {
-  data: Prisma.InviteCreateManyOwnerInput | Prisma.InviteCreateManyOwnerInput[]
+export type InviteCreateManyAuthorInputEnvelope = {
+  data: Prisma.InviteCreateManyAuthorInput | Prisma.InviteCreateManyAuthorInput[]
   skipDuplicates?: boolean
 }
 
-export type InviteUpsertWithWhereUniqueWithoutOwnerInput = {
+export type InviteUpsertWithWhereUniqueWithoutAuthorInput = {
   where: Prisma.InviteWhereUniqueInput
-  update: Prisma.XOR<Prisma.InviteUpdateWithoutOwnerInput, Prisma.InviteUncheckedUpdateWithoutOwnerInput>
-  create: Prisma.XOR<Prisma.InviteCreateWithoutOwnerInput, Prisma.InviteUncheckedCreateWithoutOwnerInput>
+  update: Prisma.XOR<Prisma.InviteUpdateWithoutAuthorInput, Prisma.InviteUncheckedUpdateWithoutAuthorInput>
+  create: Prisma.XOR<Prisma.InviteCreateWithoutAuthorInput, Prisma.InviteUncheckedCreateWithoutAuthorInput>
 }
 
-export type InviteUpdateWithWhereUniqueWithoutOwnerInput = {
+export type InviteUpdateWithWhereUniqueWithoutAuthorInput = {
   where: Prisma.InviteWhereUniqueInput
-  data: Prisma.XOR<Prisma.InviteUpdateWithoutOwnerInput, Prisma.InviteUncheckedUpdateWithoutOwnerInput>
+  data: Prisma.XOR<Prisma.InviteUpdateWithoutAuthorInput, Prisma.InviteUncheckedUpdateWithoutAuthorInput>
 }
 
-export type InviteUpdateManyWithWhereWithoutOwnerInput = {
+export type InviteUpdateManyWithWhereWithoutAuthorInput = {
   where: Prisma.InviteScalarWhereInput
-  data: Prisma.XOR<Prisma.InviteUpdateManyMutationInput, Prisma.InviteUncheckedUpdateManyWithoutOwnerInput>
+  data: Prisma.XOR<Prisma.InviteUpdateManyMutationInput, Prisma.InviteUncheckedUpdateManyWithoutAuthorInput>
 }
 
 export type InviteScalarWhereInput = {
@@ -485,7 +485,7 @@ export type InviteScalarWhereInput = {
   email?: Prisma.StringFilter<"Invite"> | string
   role?: Prisma.EnumRoleFilter<"Invite"> | $Enums.Role
   createdAt?: Prisma.DateTimeFilter<"Invite"> | Date | string
-  ownerId?: Prisma.StringFilter<"Invite"> | string
+  authorId?: Prisma.StringFilter<"Invite"> | string
   organizationId?: Prisma.StringFilter<"Invite"> | string
 }
 
@@ -494,7 +494,7 @@ export type InviteCreateWithoutOrganizationInput = {
   email: string
   role: $Enums.Role
   createdAt?: Date | string
-  owner: Prisma.UserCreateNestedOneWithoutInvitesInput
+  author: Prisma.UserCreateNestedOneWithoutInvitesInput
 }
 
 export type InviteUncheckedCreateWithoutOrganizationInput = {
@@ -502,7 +502,7 @@ export type InviteUncheckedCreateWithoutOrganizationInput = {
   email: string
   role: $Enums.Role
   createdAt?: Date | string
-  ownerId: string
+  authorId: string
 }
 
 export type InviteCreateOrConnectWithoutOrganizationInput = {
@@ -531,7 +531,7 @@ export type InviteUpdateManyWithWhereWithoutOrganizationInput = {
   data: Prisma.XOR<Prisma.InviteUpdateManyMutationInput, Prisma.InviteUncheckedUpdateManyWithoutOrganizationInput>
 }
 
-export type InviteCreateManyOwnerInput = {
+export type InviteCreateManyAuthorInput = {
   id?: string
   email: string
   role: $Enums.Role
@@ -539,7 +539,7 @@ export type InviteCreateManyOwnerInput = {
   organizationId: string
 }
 
-export type InviteUpdateWithoutOwnerInput = {
+export type InviteUpdateWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
@@ -547,7 +547,7 @@ export type InviteUpdateWithoutOwnerInput = {
   organization?: Prisma.OrganizationUpdateOneRequiredWithoutInvitesNestedInput
 }
 
-export type InviteUncheckedUpdateWithoutOwnerInput = {
+export type InviteUncheckedUpdateWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
@@ -555,7 +555,7 @@ export type InviteUncheckedUpdateWithoutOwnerInput = {
   organizationId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
-export type InviteUncheckedUpdateManyWithoutOwnerInput = {
+export type InviteUncheckedUpdateManyWithoutAuthorInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   email?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
@@ -568,7 +568,7 @@ export type InviteCreateManyOrganizationInput = {
   email: string
   role: $Enums.Role
   createdAt?: Date | string
-  ownerId: string
+  authorId: string
 }
 
 export type InviteUpdateWithoutOrganizationInput = {
@@ -576,7 +576,7 @@ export type InviteUpdateWithoutOrganizationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  owner?: Prisma.UserUpdateOneRequiredWithoutInvitesNestedInput
+  author?: Prisma.UserUpdateOneRequiredWithoutInvitesNestedInput
 }
 
 export type InviteUncheckedUpdateWithoutOrganizationInput = {
@@ -584,7 +584,7 @@ export type InviteUncheckedUpdateWithoutOrganizationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  authorId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 export type InviteUncheckedUpdateManyWithoutOrganizationInput = {
@@ -592,7 +592,7 @@ export type InviteUncheckedUpdateManyWithoutOrganizationInput = {
   email?: Prisma.StringFieldUpdateOperationsInput | string
   role?: Prisma.EnumRoleFieldUpdateOperationsInput | $Enums.Role
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  ownerId?: Prisma.StringFieldUpdateOperationsInput | string
+  authorId?: Prisma.StringFieldUpdateOperationsInput | string
 }
 
 
@@ -602,9 +602,9 @@ export type InviteSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   email?: boolean
   role?: boolean
   createdAt?: boolean
-  ownerId?: boolean
+  authorId?: boolean
   organizationId?: boolean
-  owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["invite"]>
 
@@ -613,9 +613,9 @@ export type InviteSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extens
   email?: boolean
   role?: boolean
   createdAt?: boolean
-  ownerId?: boolean
+  authorId?: boolean
   organizationId?: boolean
-  owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["invite"]>
 
@@ -624,9 +624,9 @@ export type InviteSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extens
   email?: boolean
   role?: boolean
   createdAt?: boolean
-  ownerId?: boolean
+  authorId?: boolean
   organizationId?: boolean
-  owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["invite"]>
 
@@ -635,28 +635,28 @@ export type InviteSelectScalar = {
   email?: boolean
   role?: boolean
   createdAt?: boolean
-  ownerId?: boolean
+  authorId?: boolean
   organizationId?: boolean
 }
 
-export type InviteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "role" | "createdAt" | "ownerId" | "organizationId", ExtArgs["result"]["invite"]>
+export type InviteOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "role" | "createdAt" | "authorId" | "organizationId", ExtArgs["result"]["invite"]>
 export type InviteInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }
 export type InviteIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }
 export type InviteIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  owner?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  author?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   organization?: boolean | Prisma.OrganizationDefaultArgs<ExtArgs>
 }
 
 export type $InvitePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Invite"
   objects: {
-    owner: Prisma.$UserPayload<ExtArgs>
+    author: Prisma.$UserPayload<ExtArgs>
     organization: Prisma.$OrganizationPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -664,7 +664,7 @@ export type $InvitePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs
     email: string
     role: $Enums.Role
     createdAt: Date
-    ownerId: string
+    authorId: string
     organizationId: string
   }, ExtArgs["result"]["invite"]>
   composites: {}
@@ -1060,7 +1060,7 @@ readonly fields: InviteFieldRefs;
  */
 export interface Prisma__InviteClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
-  owner<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  author<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   organization<T extends Prisma.OrganizationDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.OrganizationDefaultArgs<ExtArgs>>): Prisma.Prisma__OrganizationClient<runtime.Types.Result.GetResult<Prisma.$OrganizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -1095,7 +1095,7 @@ export interface InviteFieldRefs {
   readonly email: Prisma.FieldRef<"Invite", 'String'>
   readonly role: Prisma.FieldRef<"Invite", 'Role'>
   readonly createdAt: Prisma.FieldRef<"Invite", 'DateTime'>
-  readonly ownerId: Prisma.FieldRef<"Invite", 'String'>
+  readonly authorId: Prisma.FieldRef<"Invite", 'String'>
   readonly organizationId: Prisma.FieldRef<"Invite", 'String'>
 }
     

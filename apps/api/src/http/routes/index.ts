@@ -21,6 +21,7 @@ import { updateProject } from '@/http/routes/projects/update-project';
 import { getMembers } from '@/http/routes/members/get-members';
 import { updateMember } from '@/http/routes/members/update-member';
 import { removeMember } from '@/http/routes/members/remove-member';
+import { createInvite } from '@/http/routes/invites/create-invite';
 
 function routes(app: FastifyInstance) {
   app.register(createAccount);
@@ -44,6 +45,7 @@ function routes(app: FastifyInstance) {
   app.register(getMembers);
   app.register(updateMember);
   app.register(removeMember);
+  app.register(createInvite);
 }
 
 export { routes }
