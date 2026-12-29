@@ -23,6 +23,7 @@ import { updateMember } from '@/http/routes/members/update-member';
 import { removeMember } from '@/http/routes/members/remove-member';
 import { createInvite } from '@/http/routes/invites/create-invite';
 import { getInvite } from '@/http/routes/invites/get-invite';
+import { getInvites } from '@/http/routes/invites/get-invites';
 
 function routes(app: FastifyInstance) {
   app.register(createAccount);
@@ -48,6 +49,7 @@ function routes(app: FastifyInstance) {
   app.register(removeMember);
   app.register(createInvite);
   app.register(getInvite);
+  app.register(getInvites);
 }
 
 export { routes };
