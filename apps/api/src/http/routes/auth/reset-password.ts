@@ -19,7 +19,7 @@ async function resetPassword(app: FastifyInstance) {
           password: z.string(),
         }),
         response: {
-          204: z.null(),
+          204: z.void(),
         },
       },
     },
@@ -47,7 +47,7 @@ async function resetPassword(app: FastifyInstance) {
         },
       });
 
-      return reply.status(204).send(null);
+      return reply.status(204).send();
     }
   )
 }

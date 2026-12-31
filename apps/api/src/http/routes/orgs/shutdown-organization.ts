@@ -25,7 +25,7 @@ async function shutdownOrganization(app: FastifyInstance) {
             slug: z.string(),
           }),
           response: {
-            204: z.null(),
+            204: z.void(),
           },
         },
       },
@@ -47,7 +47,7 @@ async function shutdownOrganization(app: FastifyInstance) {
           },
         });
 
-        return reply.status(204).send(null);
+        return reply.status(204).send();
       }
     );
 }

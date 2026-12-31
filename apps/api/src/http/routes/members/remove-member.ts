@@ -25,7 +25,7 @@ async function removeMember(app:FastifyInstance) {
             memberId: z.uuid(),
           }),
           response: {
-            204: z.null(),
+            204: z.void(),
           },
         },
       },
@@ -47,7 +47,7 @@ async function removeMember(app:FastifyInstance) {
           },
         });
 
-        return reply.status(204).send(null);
+        return reply.status(204).send();
       }
     );
 }

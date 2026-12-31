@@ -29,7 +29,7 @@ async function deleteProject(app: FastifyInstance) {
             projectId: z.uuid(),
           }),
           response: {
-            204: z.null(),
+            204: z.void(),
           },
         },
       },
@@ -63,7 +63,7 @@ async function deleteProject(app: FastifyInstance) {
           },
         });
 
-        return reply.status(204).send(null);
+        return reply.status(204).send();
       }
     );
 }

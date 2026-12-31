@@ -31,7 +31,7 @@ async function updateProject(app: FastifyInstance) {
             description: z.string(),
           }),
           response: {
-            204: z.null(),
+            204: z.void(),
           },
         },
       },
@@ -71,7 +71,7 @@ async function updateProject(app: FastifyInstance) {
           }
         });
 
-        return reply.status(204).send(null);
+        return reply.status(204).send();
       }
     );
 }

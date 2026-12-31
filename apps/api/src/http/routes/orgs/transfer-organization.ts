@@ -29,7 +29,7 @@ async function transferOrganization(app: FastifyInstance) {
             ownerId: z.uuid(),
           }),
           response: {
-            204: z.null(),
+            204: z.void(),
           },
         },
       },
@@ -86,7 +86,7 @@ async function transferOrganization(app: FastifyInstance) {
           }),
         ]);
         
-        return reply.status(204).send(null);
+        return reply.status(204).send();
       }
     );
 }

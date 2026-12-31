@@ -16,7 +16,7 @@ async function recoveryPassword(app: FastifyInstance) {
           email: z.email(),
         }),
         response: {
-          201: z.null(),
+          201: z.void(),
         }
       },
     },
@@ -31,7 +31,7 @@ async function recoveryPassword(app: FastifyInstance) {
 
       if(!registeredUser) {
         // Defer account guessing by recovery endpoint.
-        return reply.status(201).send(null);
+        return reply.status(201).send();
       }
 
       const { id: token } = await prisma.token.create({
@@ -45,7 +45,7 @@ async function recoveryPassword(app: FastifyInstance) {
         console.info(token);
       }
 
-      return reply.status(201).send(null);
+      return reply.status(201).send();
     }
   )
 }

@@ -32,7 +32,7 @@ async function updateOrganization(app: FastifyInstance) {
             shouldAttachUsersByDomain: z.boolean(),
           }),
           response: {
-            204: z.null(),
+            204: z.void(),
           },
         },
       },
@@ -77,7 +77,7 @@ async function updateOrganization(app: FastifyInstance) {
           }
         });
 
-        return reply.status(204).send(null);
+        return reply.status(204).send();
       }
     );
 }

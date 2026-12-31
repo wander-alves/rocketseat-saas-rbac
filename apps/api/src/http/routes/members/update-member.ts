@@ -29,7 +29,7 @@ async function updateMember(app:FastifyInstance) {
             role: roleSchema,
           }),
           response: {
-            204: z.null(),
+            204: z.void(),
           },
         },
       },
@@ -56,7 +56,7 @@ async function updateMember(app:FastifyInstance) {
           },
         });
 
-        return reply.status(204).send(null);
+        return reply.status(204).send();
       }
     );
 }
