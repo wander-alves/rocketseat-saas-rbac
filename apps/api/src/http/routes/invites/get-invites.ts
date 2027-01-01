@@ -24,10 +24,6 @@ async function getInvites(app: FastifyInstance) {
           params: z.object({
             slug: z.string(),
           }),
-          body: z.object({
-            email: z.email(),
-            role: roleSchema,
-          }),
           response: {
             200: z.object({
               invites: z.array(z.object({
